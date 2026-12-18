@@ -28,6 +28,9 @@ Research tools, kernel offsets, WebKit ROP gadgets, and exploit framework for PS
 | `jordy_stage2_1400.js` | Stage 2: persistent R/W + ROP chain for 14.00 |
 | `1400.c` / `1400.h` | Complete kernel offsets FW 14.00 |
 | `webkit_gadgets_1350.js` | WebKit ROP gadgets FW 13.50 (18 gadgets) |
+| `exploit_1404.html` | **WebKit ROP & Mitigation Audit Suite** (FW 14.04 / `J02702003`) |
+| `exploit_1405.html` | **WebKit ROP & Mitigation Audit Suite** (FW 14.05 / `J02702842`) |
+| `webkit_gadgets_1404.js` | WebKit ROP gadgets FW 14.04 (`1300.Neko.ORBIS.Dist`) |
 | `1405_offsets.txt` | FW 14.05 (`J02702842`) verified userland offsets (`libkernel*`, `libc`, `WebKit`) + `PENDING_KERNEL_DUMP` |
 | `1405_userland_offsets.h` | FW 14.05 (`J02702842`) C header with empirical `PT_LOAD[0]` `R-X` userland RVAs |
 | `webkit_gadgets_1405.js` | FW 14.05 (`1400.Neko.ORBIS.Dist`) verified `PT_LOAD[0]` `R-X` WebKit gadget RVA catalog |
