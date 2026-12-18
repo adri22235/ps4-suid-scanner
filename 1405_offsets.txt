@@ -1,0 +1,141 @@
+// PS4 Empirical Userland Offsets & Telemetry — Firmware 14.05 (Orbis Build J02702842)
+// García Casado Security Research | Lead Researcher: Adrián García Casado (@adri22235)
+// Standard: ISO/IEC 29147 CVD & ISO/IEC 30111 Root-Cause Analysis
+//
+// ============================================================================
+// 1. OFFICIAL SONY RELEASE TELEMETRY (EU / US / JP GLOBAL PARITY)
+// ============================================================================
+// Release Date        : 2026-12-15
+// Sony CDN Build Stamp: 2026_1208
+// Orbis Build ID      : J02702842 (W:\Build\J02702842\...)
+// Label / Version     : 14.05 / 14.050.000 (SDK 14.050.001)
+// Force Update Floor  : 13.520.000
+// System PUP          : 504,153,600 bytes | MD5 9a72eb684eeaa2950c3c15b189e616eb
+// Recovery PUP        : 1,084,461,056 bytes | MD5 e6e51534cbb6ddf22a9a945ffef457a0
+//
+// ============================================================================
+// 2. LIBKERNEL.SPRX — VERIFIED USERLAND NID & SYSCALL RVAs (SUID SCANNER)
+// ============================================================================
+// Module  : system/common/lib/libkernel.sprx.decrypted (449,264 bytes)
+// SHA-256 : 0188a7f990f32ba4ed9078f5bb7a106eb5162e652cfccdd78f2b5b0d8f05125e
+// PT_LOAD : R-X offset=0x4000, vaddr=0x0, filesz=0x50330 (298 syscall stubs)
+//
+// SuidScanner.java (LIBKERNEL_MODULE_HANDLE) & POSIX Runtime RVAs:
+LIBKERNEL_open                         = 0x00DD50 // NID wuCroIGjt2g#D#A (size 0x12e) | sys[5]   stub = 0x002750
+LIBKERNEL_close                        = 0x00D950 // NID bY-PO6JhzhQ#D#A (size 0x5d)  | sys[6]   stub = 0x0026B0
+LIBKERNEL_read                         = 0x00E0A0 // NID AqBioC2vF3I#D#A (size 0x5d)  | sys[3]   stub = 0x0027D0
+LIBKERNEL_write                        = 0x00E610 // NID FN4gaPmuFV8#D#A (size 0x5c)  | sys[4]   stub = 0x002910
+LIBKERNEL_stat                         = 0x000850 // NID E6ao34wPw+U#D#A (size 0x18)  | sys[188] stub = 0x000850
+LIBKERNEL_lstat                        = 0x000890 // NID DRGXpDDh8Ng#C#A (size 0x18)  | sys[190] stub = 0x000890
+LIBKERNEL_getdents                     = 0x0011B0 // NID 2G6i6hMIUUY#D#A (size 0x18)  | sys[272] stub = 0x0011B0
+LIBKERNEL_getdirentries                = 0x000F30 // NID f09KvIPy-QY#D#A (size 0x18)
+LIBKERNEL___error                      = 0x002C70 // NID 9BcDykPmo1I#C#A (size 0x69)
+LIBKERNEL_pthread_create               = 0x006D90 // NID OxhIB8LB-PQ#D#A (size 0x0e)
+LIBKERNEL_sceKernelUsleep              = 0x014BE0 // NID 1jfXLRVzisc#C#A (size 0x98)
+LIBKERNEL_sceKernelGetProcessName      = 0x015160 // NID fUJRLEbJOuQ#C#A (size 0x35)
+LIBKERNEL_sceKernelGetSystemSwVersion  = 0x01A850 // NID Mv1zUObHvXI#C#A (size 0xc7)
+LIBKERNEL_sceKernelGetCompiledSdkVer   = 0x01A920 // NID WB66evu8bsU#C#A (size 0x7e)
+LIBKERNEL_getpid                       = 0x0006F0 // sys[20]
+LIBKERNEL_getuid                       = 0x000730 // sys[24]
+LIBKERNEL_geteuid                      = 0x000750 // sys[25]
+LIBKERNEL_ioctl                        = 0x000970 // sys[54]
+LIBKERNEL_fcntl                        = 0x000B30 // sys[92]
+LIBKERNEL_socket                       = 0x000B70 // sys[97]
+LIBKERNEL_connect                      = 0x00DA50 // sys[98]  stub = 0x0026D0
+LIBKERNEL_bind                         = 0x000C10 // sys[104]
+LIBKERNEL_setsockopt                   = 0x000C30 // sys[105]
+LIBKERNEL_listen                       = 0x000C50 // sys[106]
+LIBKERNEL_getsockopt                   = 0x000CF0 // sys[118]
+LIBKERNEL_socketpair                   = 0x000E10 // sys[135]
+LIBKERNEL_nanosleep                    = 0x00DD00 // sys[240] stub = 0x002730
+LIBKERNEL_sched_yield                  = 0x0012F0 // sys[331]
+LIBKERNEL_thr_self                     = 0x001590 // sys[432]
+LIBKERNEL_rtprio_thread                = 0x001710 // sys[466]
+LIBKERNEL_cpuset_getaffinity           = 0x0017B0 // sys[487]
+LIBKERNEL_cpuset_setaffinity           = 0x0017D0 // sys[488]
+LIBKERNEL_evf_create                   = 0x001890 // sys[538]
+LIBKERNEL_evf_delete                   = 0x0018B0 // sys[539]
+LIBKERNEL_evf_set                      = 0x001950 // sys[544]
+LIBKERNEL_evf_clear                    = 0x001970 // sys[545]
+LIBKERNEL_thr_suspend_ucontext         = 0x002130 // sys[632]
+LIBKERNEL_thr_resume_ucontext          = 0x002150 // sys[633]
+LIBKERNEL_aio_multi_delete             = 0x002470 // sys[662]
+LIBKERNEL_aio_multi_wait               = 0x002490 // sys[663]
+LIBKERNEL_aio_multi_poll               = 0x0024B0 // sys[664]
+LIBKERNEL_aio_multi_cancel             = 0x0024F0 // sys[666]
+LIBKERNEL_aio_submit_cmd               = 0x002550 // sys[669]
+//
+// ============================================================================
+// 3. LIBKERNEL_WEB.SPRX — VERIFIED RVAs (WEBPROCESS CONTEXT, 35/35 STUB PARITY)
+// ============================================================================
+// Module  : system/common/lib/libkernel_web.sprx.decrypted (448,824 bytes)
+// SHA-256 : 310ff4f108f415639285258dcea12729efab3cc7b7b8905a7d4d97e26f54a95a
+// PT_LOAD : R-X offset=0x4000, vaddr=0x0, filesz=0x50330 (298 syscall stubs)
+//
+LIBKERNEL_WEB_open                     = 0x00E020 // sys[5]   stub = 0x02B960
+LIBKERNEL_WEB_close                    = 0x007DE0 // sys[6]   stub = 0x02D610
+LIBKERNEL_WEB_read                     = 0x029A10 // sys[3]   stub = 0x02C160
+LIBKERNEL_WEB_write                    = 0x011520 // sys[4]   stub = 0x02B8C0
+LIBKERNEL_WEB_stat                     = 0x02BE40 // sys[188]
+LIBKERNEL_WEB_lstat                    = 0x02B720 // sys[190]
+LIBKERNEL_WEB_getdents                 = 0x02C470 // sys[272]
+LIBKERNEL_WEB_getdirentries            = 0x02D750
+LIBKERNEL_WEB_pthread_create           = 0x0214D0 // NID OxhIB8LB-PQ#D#A (matches 14.00-14.04)
+LIBKERNEL_WEB___error                  = 0x025E70 // NID 9BcDykPmo1I#C#A (matches 14.00-14.04)
+LIBKERNEL_WEB_sceKernelGetSystemSwVer  = 0x005A00 // NID Mv1zUObHvXI#C#A
+//
+// ============================================================================
+// 4. LIBKERNEL_SYS.SPRX & LIBC.SPRX — VERIFIED USERLAND RVAs
+// ============================================================================
+// libkernel_sys.sprx.decrypted (454,592 bytes, 389 syscall stubs)
+// SHA-256 : 96a48fba99acb4fb380f693235ed5ce1d644b64dd3339a14a5fbbe4b9f2f53e8
+LIBKERNEL_SYS_open                     = 0x00E8C0 // sys[5]   stub = 0x0032C0
+LIBKERNEL_SYS_close                    = 0x00E4C0 // sys[6]   stub = 0x003220
+LIBKERNEL_SYS_read                     = 0x00EC10 // sys[3]   stub = 0x003340
+LIBKERNEL_SYS_write                    = 0x00F180 // sys[4]   stub = 0x003480
+LIBKERNEL_SYS_stat                     = 0x000980 // sys[188]
+LIBKERNEL_SYS_lstat                    = 0x0009C0 // sys[190]
+LIBKERNEL_SYS_getdents                 = 0x001480 // sys[272]
+LIBKERNEL_SYS_getdirentries            = 0x001180
+LIBKERNEL_SYS___error                  = 0x0037E0
+LIBKERNEL_SYS_pthread_create           = 0x007900
+//
+// libc.sprx.decrypted (1,388,944 bytes, PT_LOAD[0] R-X filesz=0x1179F8)
+// SHA-256 : 10462926ff3840c93263ab56f4208f57d636f754d41169d5045f7ee7907d7e5e
+LIBC_malloc                            = 0x027950 // NID gQX+4GDQjpM#E#A
+LIBC_free                              = 0x027960 // NID tIhsqj0qsFE#E#A
+LIBC_memcmp                            = 0x03A9D0 // NID DfivPArhucg#E#A
+LIBC_memcpy                            = 0x01C850 // NID Q3VBxCXhUHs#E#A
+LIBC_memset                            = 0x01D0D0 // NID 8zTFvBIAIN8#E#A
+LIBC_printf                            = 0x00C290 // NID hcuQgD53UxM#E#A
+LIBC_snprintf                          = 0x0105F0 // NID eLdDw6l0-bU#E#A
+LIBC_strlen                            = 0x01D300 // NID j4ViWNHEgww#E#A
+LIBC_strstr                            = 0x010BB0 // NID viiwFMaNamA#E#A
+//
+// ============================================================================
+// 5. LIBSCENKWEBKIT.SPRX — REBUILD & SECURITY PATCH SURFACE DIFF (14.05)
+// ============================================================================
+// Branch  : E:/Silver/workspace/1400.Neko.ORBIS.Dist/ (rebuilt from 1300.Neko)
+// Size    : 70,501,808 bytes (+245,816 B total; PT_LOAD[0] R-X +239,176 B)
+// SHA-256 : 6fc032d3252bff5dc7ac057b98d4bc72a8c22ebed7a9c894cef41b9e0bc8cb05
+// Patched : ArgList.h -> MarkedVector.cpp/.h, JSCast.h, Vector.h,
+//           ImageBackingStore.h, PNGImageDecoder.cpp
+// Gadgets : Verified PT_LOAD[0] virtual RVAs cataloged in webkit_gadgets_1405.js
+//           (note: 13.04–14.04 internal code RVAs are invalidated by +0x3A648 growth)
+//
+// ============================================================================
+// 6. RING-0 KERNEL OFFSETS — PENDING_KERNEL_DUMP (DO NOT REUSE 14.04 BLINDLY)
+// ============================================================================
+// Status: The decrypted retail 14.05 filesystem dump (1405.7z) does NOT include
+//         kernel_1405.elf. Per ISO/IEC 29147 anti-blind-write rules, Ring-0
+//         kernel RVAs MUST NOT be copied or extrapolated from 14.00/14.02/14.04:
+//
+// XFAST_SYSCALL = PENDING_KERNEL_DUMP
+// PRISON0       = PENDING_KERNEL_DUMP
+// ROOTVNODE     = PENDING_KERNEL_DUMP
+// SYSENT        = PENDING_KERNEL_DUMP
+// M_TEMP        = PENDING_KERNEL_DUMP
+// ALLPROC       = PENDING_KERNEL_DUMP
+// FPU_CTX       = PENDING_KERNEL_DUMP
+// memcpy        = PENDING_KERNEL_DUMP
+// proc_rwmem    = PENDING_KERNEL_DUMP

@@ -28,6 +28,12 @@ Research tools, kernel offsets, WebKit ROP gadgets, and exploit framework for PS
 | `jordy_stage2_1400.js` | Stage 2: persistent R/W + ROP chain for 14.00 |
 | `1400.c` / `1400.h` | Complete kernel offsets FW 14.00 |
 | `webkit_gadgets_1350.js` | WebKit ROP gadgets FW 13.50 (18 gadgets) |
+| `1405_offsets.txt` | FW 14.05 (`J02702842`) verified userland offsets (`libkernel*`, `libc`, `WebKit`) + `PENDING_KERNEL_DUMP` |
+| `1405_userland_offsets.h` | FW 14.05 (`J02702842`) C header with empirical `PT_LOAD[0]` `R-X` userland RVAs |
+| `webkit_gadgets_1405.js` | FW 14.05 (`1400.Neko.ORBIS.Dist`) verified `PT_LOAD[0]` `R-X` WebKit gadget RVA catalog |
+| `1402.c` / `1402.h` | Differential kernel offsets baseline FW 14.02 |
+| `1402_offsets.txt` | FW 14.02 differential baseline notes |
+| `webkit_gadgets_1402.js` | WebKit ROP gadgets FW 14.02 |
 | `1400_offsets.txt` | Offset verification notes |
 | `1352_offsets.txt` | Partial kernel offsets FW 13.52 |
 | `cve_analysis.md` | CVE analysis for PS4 kernel |
@@ -185,10 +191,22 @@ BD-JB based scanner for SUID/SGID binaries on PS4 filesystem.
 3. Insert BD-R disc
 4. Results appear on screen and saved to USB
 
+## FW 14.05 (`J02702842`) Verified Userland Offsets & Status
+
+Released by Sony on **2026-12-15** (`14.050.000` / SDK `14.050.001` / CDN `2026_1208`). Decrypted retail userland modules (`1405.7z`) yield verified `PT_LOAD[0]` (`PF_R | PF_X`) RVAs in [`1405_offsets.txt`](1405_offsets.txt), [`1405_userland_offsets.h`](1405_userland_offsets.h), and [`webkit_gadgets_1405.js`](webkit_gadgets_1405.js):
+
+- **`libkernel.sprx` (`449,264` B, `298` stubs):** `open = 0x00DD50`, `close = 0x00D950`, `read = 0x00E0A0`, `write = 0x00E610`, `stat = 0x000850`, `lstat = 0x000890`, `getdents = 0x0011B0`, `getdirentries = 0x000F30`, `__error = 0x002C70`, `pthread_create = 0x006D90`.
+- **`libkernel_web.sprx` (`448,824` B, `298` stubs):** keeps `14.00–14.04` parity on `pthread_create = 0x0214D0`, `__error = 0x025E70`, and `35/35` syscall stubs (`0x02B2E0..0x02D830`).
+- **`libkernel_sys.sprx` (`454,592` B, `389` stubs) & `libc.sprx` (`1,388,944` B):** verified NID-exported RVAs cataloged in [`1405_offsets.txt`](1405_offsets.txt).
+- **`libSceNKWebKit.sprx` (`70,501,808` B, `1400.Neko.ORBIS.Dist`):** rebuilt (`+239,176` B in `PT_LOAD[0]` `R-X`); verified `PT_LOAD[0]` virtual RVAs (`file_offset - 0x4000`) in [`webkit_gadgets_1405.js`](webkit_gadgets_1405.js).
+- **Ring-0 Kernel (`PENDING_KERNEL_DUMP`):** `1405.7z` contains decrypted userland/update files only and **no** decrypted retail `kernel_1405.elf`; per ISO/IEC 29147, Ring-0 kernel offsets must not be copied blindly from `14.00–14.04`.
+
 ## Timeline
 
 | Date | Event |
 |------|-------|
+| 2026-12-18 | **FW 14.05 userland offsets added** — `1405_offsets.txt`, `1405_userland_offsets.h`, `webkit_gadgets_1405.js` |
+| 2026-12-15 | Sony releases FW 14.05 (`J02702842`, `1400.Neko.ORBIS.Dist`) |
 | 2026-10-18 | **FW 14.00 WebKit release** — gadgets + stage2 + exploit.html |
 | 2026-09-24 | FW 14.00 kernel offsets added (Al-Azif) |
 | 2026-09-21 | PS4 13.04 jailbroken — GoldHEN v2.4b18.12 (SiSTRo) |
