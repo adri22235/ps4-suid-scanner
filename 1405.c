@@ -5,9 +5,12 @@
 // clang-format off
 
 // PS4 Kernel Offsets - Firmware 14.05 (Orbis Build J02702842)
-// Source: Al-Azif (Scene-Collective/ps4-hen pre-release-main-190)
-// Commit: d37f82c, December 16, 2026
+// Target: Sony PlayStation 4 - Orbis OS 14.05
+// García Casado Security Research | Lead Researcher: Adrián García Casado (@adri22235)
+// Standard: ISO/IEC 29147 CVD / Upstream Scene-Collective ps4-hen
+// Source: Al-Azif (Scene-Collective/ps4-hen pre-release-main-190, commit d37f82c, 2026-12-17T02:40:07Z / 03:40:07+01:00)
 // Userland RVAs verified against decrypted retail 1405.7z modules (SceShellCore, libkernel_sys, NPXS20001, NPXS21006)
+// Sony released FW 14.05 on December 15, 2026 ("security fixes to system software")
 
 const struct kpayload_offsets offsets_1405 PAYLOAD_RDATA = {
   // data
