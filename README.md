@@ -37,6 +37,8 @@ Research tools, kernel offsets, WebKit ROP gadgets, and exploit framework for PS
 | `1402.c` / `1402.h` | Differential kernel offsets baseline FW 14.02 |
 | `1402_offsets.txt` | FW 14.02 differential baseline notes |
 | `webkit_gadgets_1402.js` | WebKit ROP gadgets FW 14.02 |
+| `1404.c` / `1404.h` | Complete kernel & userland offsets FW 14.04 (`Scene-Collective/ps4-hen` `403ab04`) |
+| `1405.c` / `1405.h` | Complete kernel & userland offsets FW 14.05 (`Scene-Collective/ps4-hen` `d37f82c`, userland verified vs `1405.7z`) |
 | `1400_offsets.txt` | Offset verification notes |
 | `1352_offsets.txt` | Partial kernel offsets FW 13.52 |
 | `cve_analysis.md` | CVE analysis for PS4 kernel |
